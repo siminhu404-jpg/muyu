@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>木鱼 · 施法</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <nav class="tabs">
+      <button class="tab active" data-tab="muyu">敲木鱼</button>
+      <button class="tab" data-tab="curse">施法</button>
+      <button class="tab" data-tab="execute">枪毙</button>
+    </nav>
+
+    <section class="page active" id="page-muyu">
+      <div class="merit-counter">功德 <span id="merit-count">0</span></div>
+      <div class="muyu-container">
+        <div class="muyu" id="muyu">
+          <span class="muyu-icon">🪵</span>
+        </div>
+        <div class="ripple-container" id="ripple-container"></div>
+      </div>
+      <div class="merit-float-container" id="merit-float"></div>
+      <p class="hint">点击木鱼 · 积攒功德</p>
+    </section>
+
+    <section class="page" id="page-curse">
+      <div class="magic-particles" id="magic-particles"></div>
+      <div class="curse-card" id="curse-card">
+        <div class="curse-idle">
+          <div class="talisman">符</div>
+          <p>输入名字，施一个微小的法</p>
+        </div>
+        <div class="curse-result hidden" id="curse-result">
+          <div class="curse-seal">封</div>
+          <p class="curse-target" id="curse-target"></p>
+          <p class="curse-text" id="curse-text"></p>
+        </div>
+      </div>
+      <div class="curse-input-area">
+        <input type="text" id="target-name" placeholder="输入ta的名字或代号..." maxlength="10">
+        <button class="cast-btn" id="cast-btn">施法</button>
+      </div>
+      <div class="history" id="history">
+        <h4>施法记录</h4>
+        <ul id="history-list"></ul>
+      </div>
+    </section>
+
+    <section class="page" id="page-execute">
+      <div class="execute-scene" id="execute-scene">
+        <div class="execute-idle">
+          <div class="execute-icon">🔫</div>
+          <p>输入名字，直接枪毙</p>
+        </div>
+        <div class="execute-result hidden" id="execute-result">
+          <div class="execute-target" id="execute-target-name"></div>
+          <div class="execute-verdict" id="execute-verdict"></div>
+          <div class="bullet-holes" id="bullet-holes"></div>
+        </div>
+      </div>
+      <div class="execute-input-area">
+        <input type="text" id="execute-name" placeholder="输入被执行人姓名..." maxlength="10">
+        <input type="text" id="execute-reason" placeholder="罪名（选填，不填则无理由枪毙）" maxlength="30">
+        <div class="execute-btns">
+          <button class="execute-btn" id="execute-btn">执行枪毙</button>
+          <button class="execute-btn random-btn" id="random-execute-btn">随机罪名</button>
+        </div>
+      </div>
+      <div class="history" id="execute-history">
+        <h4>枪毙记录</h4>
+        <ul id="execute-history-list"></ul>
+      </div>
+    </section>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
